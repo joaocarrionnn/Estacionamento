@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Veículos no Estacionamento</h1>
+        </header>
+
+        <main>
+            <div class="back-button">
+                <a href="/" class="btn-back">Voltar</a>
+            </div>
+
+            <% if (typeof error !== 'undefined') { %>
+                <div class="error-message">
+                    <p><%= error %></p>
+                </div>
+            <% } %>
+
+            <div class="vehicles-list">
+                <% if (typeof veiculos !== 'undefined' && veiculos.length > 0) { %>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Placa</th>
+                                <th>Modelo</th>
+                                <th>Cor</th>
+                                <th>Status</th>
+                                <th>Entrada</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% veiculos.forEach(veiculo => { %>
+                                <tr>
+                                    <td><%= veiculo.placa %></td>
+                                    <td><%= veiculo.modelo %></td>
+                                    <td><%= veiculo.cor %></td>
+                                    <td>
+                                        <% if (veiculo.entrada && !veiculo.saida) { %>
+                                            <span class="status inside">DENTRO</span>
+                                        <% } else { %>
+                                            <span class="status outside">FORA</span>
+                                        <% } %>
+                                    </td>
+                                    <td>
+                                        <% if (veiculo.entrada) { %>
+                                            <%= new Date(veiculo.entrada).toLocaleString('pt-BR') %>
+                                        <% } else { %>
+                                            -
+                                        <% } %>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                <% } else { %>
+                    <p class="no-vehicles">Nenhum veículo cadastrado.</p>
+                <% } %>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

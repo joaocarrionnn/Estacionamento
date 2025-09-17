@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Veículo Manualmente</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cadastrar Veículo Manualmente</h1>
+        </header>
+
+        <main>
+            <div class="back-button">
+                <a href="/" class="btn-back">Voltar</a>
+            </div>
+
+            <% if (typeof message !== 'undefined') { %>
+                <div class="info-message">
+                    <p><%= message %></p>
+                </div>
+            <% } %>
+
+            <div class="form-section">
+                <form action="/cadastrar" method="POST">
+                    <div class="input-group">
+                        <label for="placa">Placa:</label>
+                        <input type="text" id="placa" name="placa" required 
+                               placeholder="Ex: ABC1D23" 
+                               pattern="[A-Za-z]{3}\d[A-Za-z]\d{2}|[A-Za-z]{3}\d{4}" 
+                               title="Formato: ABC1D23 ou ABC1234">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="modelo">Modelo:</label>
+                        <input type="text" id="modelo" name="modelo" required placeholder="Ex: Gol, Civic, etc.">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="cor">Cor:</label>
+                        <input type="text" id="cor" name="cor" required placeholder="Ex: Preto, Branco, etc.">
+                    </div>
+                    
+                    <button type="submit">Cadastrar e Registrar Entrada</button>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

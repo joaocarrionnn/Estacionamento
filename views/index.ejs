@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Controle de Estacionamento</h1>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <h2>Consultar Veículo</h2>
+                <form action="/buscar" method="GET">
+                    <div class="input-group">
+                        <label for="placa">Placa do Veículo:</label>
+                        <input type="text" id="placa" name="placa" required placeholder="Ex: ABC1D23" 
+                               pattern="[A-Za-z]{3}\d[A-Za-z]\d{2}|[A-Za-z]{3}\d{4}" 
+                               title="Formato: ABC1D23 ou ABC1234">
+                    </div>
+                    <button type="submit">Consultar</button>
+                </form>
+            </div>
+
+            <% if (typeof veiculo !== 'undefined') { %>
+            <div class="vehicle-info">
+                <h2>Informações do Veículo</h2>
+                <p><strong>Placa:</strong> <%= veiculo.placa %></p>
+                <p><strong>Modelo:</strong> <%= veiculo.modelo %></p>
+                <p><strong>Cor:</strong> <%= veiculo.cor %></p>
+                <p><strong>Status:</strong> 
+                    <% if (veiculo.entrada && !veiculo.saida) { %>
+                        <span class="status inside">DENTRO do estacionamento</span>
+                    <% } else { %>
+                        <span class="status outside">FORA do estacionamento</span>
+                    <% } %>
+                </p>
+                
+                <div class="actions">
+                    <% if (veiculo.entrada && !veiculo.saida) { %>
+                        <form action="/saida" method="POST">
+                            <input type="hidden" name="placa" value="<%= veiculo.placa %>">
+                            <button type="submit" class="btn-exit">Registrar Saída</button>
+                        </form>
+                    <% } else { %>
+                        <form action="/entrada" method="POST">
+                            <input type="hidden" name="placa" value="<%= veiculo.placa %>">
+                            <button type="submit" class="btn-enter">Registrar Entrada</button>
+                        </form>
+                    <% } %>
+                </div>
+            </div>
+            <% } %>
+
+            <% if (typeof bloqueio !== 'undefined' && bloqueio) { %>
+                <div class="bloqueio-info">
+                    <h2 style="color: #e74c3c;">⛔ VEÍCULO BLOQUEADO</h2>
+                    <p><strong>Motivo:</strong> <%= bloqueio.motivo %></p>
+                    <p><strong>Data do bloqueio:</strong> <%= new Date(bloqueio.data_bloqueio).toLocaleString('pt-BR') %></p>
+                    
+                    <div class="actions">
+                        <form action="/desbloquear" method="POST">
+                            <input type="hidden" name="placa" value="<%= veiculo.placa %>">
+                            <button type="submit" class="btn-unblock">Desbloquear Veículo</button>
+                        </form>
+                    </div>
+                </div>
+                <% } else if (typeof veiculo !== 'undefined') { %>
+                <div class="actions">
+                    <form action="/bloquear" method="POST" style="margin-top: 15px;">
+                        <input type="hidden" name="placa" value="<%= veiculo.placa %>">
+                        <div class="input-group">
+                            <label for="motivo">Motivo do bloqueio:</label>
+                            <input type="text" id="motivo" name="motivo" required placeholder="Ex: Estacionamento irregular">
+                        </div>
+                        <button type="submit" class="btn-block">Bloquear Veículo</button>
+                    </form>
+                </div>
+                <% } %>
+
+            <% if (typeof error !== 'undefined') { %>
+                <div class="error-message">
+                    <p><%= error %></p>
+                </div>
+            <% } %>
+
+            <div class="navigation">
+                <a href="/veiculos" class="btn-list">Ver Todos os Veículos</a>
+                <!-- BOTÃO PARA CADASTRO MANUAL ADICIONADO AQUI -->
+                <a href="/cadastro" class="btn-cadastro">Cadastrar Veículo Manualmente</a>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Veículos Bloqueados</h1>
+        </header>
+
+        <main>
+            <div class="back-button">
+                <a href="/" class="btn-back">Voltar para Início</a>
+            </div>
+
+            <% if (typeof success !== 'undefined') { %>
+                <div class="success-message">
+                    <p><%= success %></p>
+                </div>
+            <% } %>
+
+            <% if (typeof error !== 'undefined') { %>
+                <div class="error-message">
+                    <p><%= error %></p>
+                </div>
+            <% } %>
+
+            <div class="vehicles-list">
+                <% if (typeof bloqueados !== 'undefined' && bloqueados.length > 0) { %>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Placa</th>
+                                <th>Modelo</th>
+                                <th>Cor</th>
+                                <th>Motivo</th>
+                                <th>Data Bloqueio</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% bloqueados.forEach(bloqueado => { %>
+                                <tr>
+                                    <td><%= bloqueado.placa %></td>
+                                    <td><%= bloqueado.modelo %></td>
+                                    <td><%= bloqueado.cor %></td>
+                                    <td><%= bloqueado.motivo %></td>
+                                    <td><%= new Date(bloqueado.data_bloqueio).toLocaleString('pt-BR') %></td>
+                                    <td>
+                                        <form action="/desbloquear" method="POST" style="display: inline;">
+                                            <input type="hidden" name="placa" value="<%= bloqueado.placa %>">
+                                            <button type="submit" class="btn-unblock-small">Desbloquear</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                <% } else { %>
+                    <p class="no-vehicles">Nenhum veículo bloqueado.</p>
+                <% } %>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
